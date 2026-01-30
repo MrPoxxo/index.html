@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Invitación especial</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(180deg, #e0e7ff, #c7d2fe);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+/* CONTENEDOR */
+.contenedor {
+  position: relative;
+}
+
+/* CARTA */
+.carta {
+  width: 340px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 20px 40px rgba(0,0,0,.2);
+  padding: 30px 25px 100px;
+  text-align: center;
+  position: relative;
+}
+
+.carta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 110px;
+  background: #4f46e5;
+  clip-path: polygon(0 0, 50% 65%, 100% 0);
+  border-radius: 18px 18px 0 0;
+}
+
+.titulo {
+  margin-top: 90px;
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  color: #4338ca;
+}
+
+.texto {
+  margin-top: 10px;
+  color: #374151;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* BOTONES */
+.botones {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+}
+
+button {
+  padding: 10px 26px;
+  font-size: 14px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+#si {
+  background: #4f46e5;
+  color: white;
+}
+
+#no {
+  background: #e5e7eb;
+  color: #111827;
+  position: relative;
+  width: 90px;
+  height: 40px;
+}
+
+/* MENSAJE FINAL */
+.mensaje {
+  display: none;
+  text-align: center;
+}
+
+.mensaje h2 {
+  font-family: 'Playfair Display', serif;
+  color: #4f46e5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+  <!-- CARTA -->
+  <div class="carta" id="carta">
+    <h1 class="titulo">Invitación especial 📩</h1>
+    <p class="texto">
+      Te invito a trabajar juntos este <strong>sábado</strong>.
+      <br>¿Confirmas tu asistencia?
+    </p>
+
+    <div class="botones">
+      <button id="si">Sí ✅</button>
+      <button id="no">No ❌</button>
+    </div>
+  </div>
+
+  <!-- MENSAJE -->
+  <div class="mensaje" id="mensaje">
+    <h2>¡Gracias por confirmar! 🤝</h2>
+    <p>Nos coordinamos pronto.</p>
+  </div>
+
+</div>
+
+<script>
+const btnNo = document.getElementById("no");
+const btnSi = document.getElementById("si");
+const carta = document.getElementById("carta");
+const mensaje = document.getElementById("mensaje");
+
+// BOTÓN NO HUYE (SIN CAMBIAR TAMAÑO)
+btnNo.addEventListener("mouseenter", () => {
+  const cont = document.querySelector(".contenedor");
+  const rect = cont.getBoundingClientRect();
+
+  const maxX = rect.width - btnNo.offsetWidth;
+  const maxY = rect.height - btnNo.offsetHeight;
+
+  btnNo.style.position = "absolute";
+  btnNo.style.left = Math.random() * maxX + "px";
+  btnNo.style.top = Math.random() * maxY + "px";
+});
+
+// BOTÓN SÍ
+btnSi.addEventListener("click", () => {
+  carta.style.display = "none";
+  mensaje.style.display = "block";
+
+  // ENVÍO WHATSAPP (OPCIONAL)
+  const numero = "57TU_NUMERO_AQUI";
+  const texto = "Confirmo que SÍ puedo trabajar contigo este sábado 🤝";
+
+  setTimeout(() => {
+    window.location.href =
+      `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+  }, 1200);
+});
+</script>
+
+</body>
+</html>
+
+
+
